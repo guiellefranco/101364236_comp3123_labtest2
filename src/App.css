@@ -52,3 +52,57 @@ header p {
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* Main weather card */
+.weather-card {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 30px;
+  background-color: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Current weather */
+.current-weather {
+  margin-bottom: 30px;
+}
+
+.current-weather h2 {
+  font-size: 28px;
+}
+
+.current-weather h1 {
+  font-size: 64px;
+  margin: 15px 0;
+}
+
+.weather-description {
+  text-transform: capitalize;
+  font-size: 20px;
+}
+
+/* Detailed weather grid */
+.weather-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 15px;
+}
+
+.detail-card {
+  background-color: #f0f4f8;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.detail-card h3 {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0 0 10px;
+}
+
+.detail-card p {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0;
+}
