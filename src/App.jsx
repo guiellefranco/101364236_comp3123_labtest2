@@ -13,7 +13,7 @@ import {
   Sunrise,
   Sunset,
 } from "lucide-react";
-import WeatherBackground from "./components/weatherBackground";
+import WeatherBackground from "./components/WeatherBackground";
 
 function App() {
   const [weather, setWeather] = useState(null);
