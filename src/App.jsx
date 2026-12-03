@@ -6,14 +6,15 @@ function App() {
   const [weather, setWeather] = useState(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
+  const [city, setCity] = useState('')
 
   // Retrieve weather information
-  const fetchWeather = async (city) => {
+  const fetchWeather = async (cityName) => {
     setLoading(true)
     setError('')
 
     try {
-      const data = await getWeather(city)
+      const data = await getWeather(cityName)
       setWeather(data)
     } catch (err) {
       setError(err.message)
@@ -23,10 +24,23 @@ function App() {
     }
   }
 
-  // Load Toronto weather when the application starts
+  // Load Toronto weather by default
   useEffect(() => {
     fetchWeather('Toronto,CA')
   }, [])
+
+  // Handle city search
+  const handleSearch = (event) => {
+    event.preventDefault()
+
+    if (!city.trim()) {
+      setError('Please enter a city name.')
+      return
+    }
+
+    fetchWeather(city.trim())
+    setCity('')
+  }
 
   return (
     <div className="weather-app">
@@ -35,11 +49,24 @@ function App() {
         <p>Explore current weather conditions around the world.</p>
       </header>
 
+      <form className="search-form" onSubmit={handleSearch}>
+        <input
+          type="text"
+          placeholder="Enter a city name..."
+          value={city}
+          onChange={(event) => setCity(event.target.value)}
+        />
+
+        <button type="submit" disabled={loading}>
+          Search
+        </button>
+      </form>
+
       {loading && <p>Loading weather information...</p>}
 
       {error && <p>{error}</p>}
 
-      {weather && (
+      {!loading && weather && (
         <div className="weather-card">
           <h2>{weather.name}, {weather.sys.country}</h2>
           <h1>{Math.round(weather.main.temp)}°C</h1>
