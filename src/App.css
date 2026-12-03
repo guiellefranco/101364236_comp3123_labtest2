@@ -114,3 +114,52 @@ header p {
   display: block;
   margin: 0 auto;
 }
+
+/* Dynamic weather themes */
+.weather-app {
+  min-height: 100vh;
+  box-sizing: border-box;
+  transition: background 0.5s ease;
+}
+
+/* Default weather */
+.theme-default {
+  background: #eef2f6;
+}
+
+/* Clear and sunny */
+.theme-clear {
+  background: linear-gradient(135deg, #87ceeb, #fff1b8);
+}
+
+/* Cloudy */
+.theme-clouds {
+  background: linear-gradient(135deg, #a1b5c8, #e5eaf0);
+}
+
+/* Rainy */
+.theme-rain {
+  background: linear-gradient(135deg, #7891ad, #b8c9db);
+}
+
+/* Drizzle */
+.theme-drizzle {
+  background: linear-gradient(135deg, #a3b8cc, #dbe7ef);
+}
+
+/* Snowy */
+.theme-snow {
+  background: linear-gradient(135deg, #c4e1f4, #f8fafc);
+}
+
+/* Thunderstorm */
+.theme-thunderstorm {
+  background: linear-gradient(135deg, #8589a8, #c4c6d9);
+}
+
+/* Foggy conditions */
+.theme-mist,
+.theme-fog,
+.theme-haze {
+  background: linear-gradient(135deg, #a0a6ad, #e2e5e8);
+}

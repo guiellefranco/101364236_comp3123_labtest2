@@ -42,8 +42,11 @@ function App() {
     setCity("");
   };
 
+  // Determine the theme based on the current weather condition
+  const weatherTheme = weather?.weather?.[0]?.main?.toLowerCase() || "default";
+
   return (
-    <div className="weather-app">
+    <div className={`weather-app theme-${weatherTheme}`}>
       <header>
         <h1>Weather Dashboard</h1>
         <p>Explore current weather conditions around the world.</p>
