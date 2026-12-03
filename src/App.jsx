@@ -3,39 +3,7 @@ import { getWeather } from "./services/weatherService";
 import "./App.css";
 
 function App() {
-  // const [weather, setWeather] = useState(null);
-  const [weather, setWeather] = useState({
-    name: "Toronto",
-    sys: {
-      country: "CA",
-      sunrise: 1796301000,
-      sunset: 1796334000,
-    },
-    main: {
-      temp: 3,
-      feels_like: -2,
-      humidity: 78,
-      pressure: 1018,
-      temp_min: 1,
-      temp_max: 5,
-    },
-    weather: [
-      {
-        main: "Clouds",
-        description: "overcast clouds",
-        icon: "04d",
-      },
-    ],
-    wind: {
-      speed: 5,
-      deg: 240,
-    },
-    visibility: 10000,
-    clouds: {
-      all: 100,
-    },
-    timezone: -18000,
-  });
+  const [weather, setWeather] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [city, setCity] = useState("");
@@ -57,13 +25,8 @@ function App() {
   };
 
   // Load Toronto weather by default
-  // useEffect(() => {
-  //   fetchWeather("Toronto,CA");
-  // }, []);
-
-  // Temporary useEffect to simulate loading state for the default weather data
   useEffect(() => {
-    setLoading(false);
+    fetchWeather("Toronto,CA");
   }, []);
 
   // Handle city search
