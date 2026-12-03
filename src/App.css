@@ -452,6 +452,41 @@ input {
   color: #be185d;
 }
 
+/* Footer */
+
+.weather-footer {
+  margin: 28px auto 0;
+  padding: 12px 16px;
+  text-align: center;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.weather-footer p {
+  margin: 4px 0;
+}
+
+.weather-footer a {
+  color: #1d4ed8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.weather-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Nighttime Footer */
+
+.night-mode .weather-footer {
+  color: #cbd5e1;
+}
+
+.night-mode .weather-footer a {
+  color: #93c5fd;
+}
+
 /* Responsive Design - Small Desktop */
 
 @media (min-width: 1101px) and (max-width: 1200px) {
