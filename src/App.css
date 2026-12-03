@@ -163,3 +163,22 @@ header p {
 .theme-haze {
   background: linear-gradient(135deg, #a0a6ad, #e2e5e8);
 }
+
+/* Weather detail icons */
+.detail-icon {
+  width: 28px;
+  height: 28px;
+  color: #475569;
+  margin-bottom: 10px;
+  stroke-width: 1.8;
+}
+
+/* Weather detail card hover effect */
+.detail-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.detail-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}

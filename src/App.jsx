@@ -1,6 +1,18 @@
 import { useState, useEffect } from "react";
 import { getWeather } from "./services/weatherService";
 import "./App.css";
+import {
+  Droplets,
+  Wind,
+  Gauge,
+  Eye,
+  ThermometerSnowflake,
+  ThermometerSun,
+  Cloud,
+  Compass,
+  Sunrise,
+  Sunset,
+} from "lucide-react";
 
 function App() {
   const [weather, setWeather] = useState(null);
@@ -93,46 +105,55 @@ function App() {
           {/* Detailed weather information */}
           <div className="weather-details">
             <div className="detail-card">
+              <Droplets className="detail-icon" />
               <h3>Humidity</h3>
               <p>{weather.main.humidity}%</p>
             </div>
 
             <div className="detail-card">
+              <Wind className="detail-icon" />
               <h3>Wind Speed</h3>
               <p>{(weather.wind.speed * 3.6).toFixed(1)} km/h</p>
             </div>
 
             <div className="detail-card">
+              <Gauge className="detail-icon" />
               <h3>Pressure</h3>
               <p>{weather.main.pressure} hPa</p>
             </div>
 
             <div className="detail-card">
+              <Eye className="detail-icon" />
               <h3>Visibility</h3>
               <p>{(weather.visibility / 1000).toFixed(1)} km</p>
             </div>
 
             <div className="detail-card">
+              <ThermometerSnowflake className="detail-icon" />
               <h3>Minimum Temperature</h3>
               <p>{Math.round(weather.main.temp_min)}°C</p>
             </div>
 
             <div className="detail-card">
+              <ThermometerSun className="detail-icon" />
               <h3>Maximum Temperature</h3>
               <p>{Math.round(weather.main.temp_max)}°C</p>
             </div>
 
             <div className="detail-card">
+              <Cloud className="detail-icon" />
               <h3>Cloud Coverage</h3>
               <p>{weather.clouds.all}%</p>
             </div>
 
             <div className="detail-card">
+              <Compass className="detail-icon" />
               <h3>Wind Direction</h3>
               <p>{weather.wind.deg}°</p>
             </div>
 
             <div className="detail-card">
+              <Sunrise className="detail-icon" />
               <h3>Sunrise</h3>
               <p>
                 {new Date(
@@ -146,6 +167,7 @@ function App() {
             </div>
 
             <div className="detail-card">
+              <Sunset className="detail-icon" />
               <h3>Sunset</h3>
               <p>
                 {new Date(
