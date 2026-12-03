@@ -63,7 +63,8 @@ function App() {
 
   return (
     <div
-      className={`weather-app theme-${weatherTheme} ${isNight ? "night-mode" : ""}`}>
+      className={`weather-app theme-${weatherTheme} ${isNight ? "night-mode" : ""}`}
+    >
       <WeatherBackground weather={weather} />
 
       <header>
@@ -84,9 +85,35 @@ function App() {
         </button>
       </form>
 
-      {loading && <p>Loading weather information...</p>}
+      {/* Loading indicator */}
+      {loading && (
+        <div className="loading-container" role="status">
+          <div className="loading-spinner" aria-hidden="true"></div>
+          <h3>Fetching weather information</h3>
+          <p>Please wait a moment...</p>
+        </div>
+      )}
 
-      {error && <p>{error}</p>}
+      {/* Error message */}
+      {error && (
+        <div className="error-container" role="alert">
+          <div className="error-icon">!</div>
+
+          <div className="error-content">
+            <h3>Unable to retrieve weather</h3>
+            <p>{error}</p>
+          </div>
+
+          <button
+            className="error-close"
+            onClick={() => setError("")}
+            aria-label="Dismiss error message"
+            type="button"
+          >
+            ×
+          </button>
+        </div>
+      )}
 
       {!loading && weather && (
         <div className="weather-card">
