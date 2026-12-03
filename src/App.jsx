@@ -41,9 +41,21 @@ function App() {
     });
   };
 
-  // Fetch Toronto weather on initial load
+  // Fetch Toronto weather on initial load using RxJS
   useEffect(() => {
-    const subscription = fetchWeather("Toronto,CA");
+    const subscription = getWeatherObservable("Toronto,CA").subscribe({
+      next: (data) => {
+        setWeather(data);
+      },
+      error: (err) => {
+        setError(err.message);
+        setWeather(null);
+        setLoading(false);
+      },
+      complete: () => {
+        setLoading(false);
+      },
+    });
 
     // Clean up the subscription when the component unmounts
     return () => subscription.unsubscribe();
@@ -213,6 +225,49 @@ function App() {
               <p>
                 {new Date(
                   (weather.sys.sunset + weather.timezone) * 1000,
+                ).toLocaleTimeString("en-US", {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  timeZone: "UTC",
+                })}
+              </p>
+            </div>
+
+            {/* Additional API information */}
+
+            <div className="detail-card">
+              <h3>Latitude</h3>
+              <p>{weather.coord.lat.toFixed(2)}°</p>
+            </div>
+
+            <div className="detail-card">
+              <h3>Longitude</h3>
+              <p>{weather.coord.lon.toFixed(2)}°</p>
+            </div>
+
+            <div className="detail-card">
+              <h3>Sea-Level Pressure</h3>
+              <p>
+                {weather.main.sea_level != null
+                  ? `${weather.main.sea_level} hPa`
+                  : "N/A"}
+              </p>
+            </div>
+
+            <div className="detail-card">
+              <h3>Ground-Level Pressure</h3>
+              <p>
+                {weather.main.grnd_level != null
+                  ? `${weather.main.grnd_level} hPa`
+                  : "N/A"}
+              </p>
+            </div>
+
+            <div className="detail-card">
+              <h3>Last Updated (Local)</h3>
+              <p>
+                {new Date(
+                  (weather.dt + weather.timezone) * 1000,
                 ).toLocaleTimeString("en-US", {
                   hour: "2-digit",
                   minute: "2-digit",
