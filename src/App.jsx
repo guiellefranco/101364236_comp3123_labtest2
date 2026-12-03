@@ -13,6 +13,7 @@ import {
   Sunrise,
   Sunset,
 } from "lucide-react";
+import WeatherBackground from "./components/weatherBackground";
 
 function App() {
   const [weather, setWeather] = useState(null);
@@ -57,8 +58,14 @@ function App() {
   // Determine the theme based on the current weather condition
   const weatherTheme = weather?.weather?.[0]?.main?.toLowerCase() || "default";
 
+  // Determine whether it is nighttime in the selected city
+  const isNight = weather?.weather?.[0]?.icon?.endsWith("n") || false;
+
   return (
-    <div className={`weather-app theme-${weatherTheme}`}>
+    <div
+      className={`weather-app theme-${weatherTheme} ${isNight ? "night-mode" : ""}`}>
+      <WeatherBackground weather={weather} />
+
       <header>
         <h1>Weather Dashboard</h1>
         <p>Explore current weather conditions around the world.</p>
