@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { getWeather } from "./services/weatherService";
+import { getWeatherObservable } from "./services/weatherService";
 import "./App.css";
 import {
   Droplets,
@@ -21,25 +21,32 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [city, setCity] = useState("");
 
-  // Retrieve weather information
-  const fetchWeather = async (cityName) => {
+  // Retrieve weather data using an RxJS Observable
+  const fetchWeather = (cityName) => {
     setLoading(true);
     setError("");
 
-    try {
-      const data = await getWeather(cityName);
-      setWeather(data);
-    } catch (err) {
-      setError(err.message);
-      setWeather(null);
-    } finally {
-      setLoading(false);
-    }
+    return getWeatherObservable(cityName).subscribe({
+      next: (data) => {
+        setWeather(data);
+      },
+      error: (err) => {
+        setError(err.message);
+        setWeather(null);
+        setLoading(false);
+      },
+      complete: () => {
+        setLoading(false);
+      },
+    });
   };
 
-  // Load Toronto weather by default
+  // Fetch Toronto weather on initial load
   useEffect(() => {
-    fetchWeather("Toronto,CA");
+    const subscription = fetchWeather("Toronto,CA");
+
+    // Clean up the subscription when the component unmounts
+    return () => subscription.unsubscribe();
   }, []);
 
   // Handle city search
@@ -216,6 +223,24 @@ function App() {
           </div>
         </div>
       )}
+
+      {/* Footer */}
+      <footer className="weather-footer">
+        <p>
+          Weather data provided by{" "}
+          <a
+            href="https://openweathermap.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            OpenWeatherMap
+          </a>
+        </p>
+
+        <p>Developed by Khaila Franco | COMP3123</p>
+
+        <p>© {new Date().getFullYear()} Weather Dashboard</p>
+      </footer>
     </div>
   );
 }

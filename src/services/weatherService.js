@@ -1,3 +1,5 @@
+import { defer } from "rxjs";
+
 const API_KEY = import.meta.env.VITE_WEATHER_API_KEY;
 const BASE_URL = "https://api.openweathermap.org/data/2.5";
 
@@ -20,4 +22,9 @@ export const getWeather = async (city) => {
     }
 
     return await response.json();
+};
+
+// Create an Observable for weather API requests
+export const getWeatherObservable = (cityName) => {
+  return defer(() => getWeather(cityName));
 };
